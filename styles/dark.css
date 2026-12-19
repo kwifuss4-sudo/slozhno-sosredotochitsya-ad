@@ -5,6 +5,7 @@
 */
 
 :root.theme-dark {
+  color-scheme: dark;
   --page-bg-image: url("../images/cover-image-dark.png");
   --accent-color: #ff0070;
   --bg-color: #000028;
@@ -25,6 +26,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
     --page-bg-image: url("../images/cover-image-dark.png");
     --accent-color: #ff0070;
     --bg-color: #000028;
@@ -37,9 +39,5 @@
     --main-text-color: #F1B2CE;
     --decoration-color: #FF0070;
     --button-hover-color: 255 0 112;
-  }
-
-  .header__rec-indicator {
-    visibility: visible;
   }
 }
