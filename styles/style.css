@@ -2,4 +2,348 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-image: var(--page-bg-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: var(--bg-color);
+  line-height: 1.3;
+  padding: var(--page-margin);
+}
+
+.link__item {
+  text-shadow: 2px 0 0 var(--accent-color);
+  text-decoration: none;
+}
+
+.link__item:hover {
+  text-decoration: underline;
+}
+
+.link__item:focus {
+  outline: none;
+}
+
+.link__item:focus-visible {
+  border: 1px solid var(--main-text-color);
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.header, .main {
+  margin-bottom: var(--main-margin-bottom);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-margin-bottom);
+}
+
+.decorated-zone::before {
+  position: absolute;
+  content: '';
+  height: 25px;
+  width: 25px;
+  border-bottom: 1px solid var(--decoration-color);
+  border-left: 1px solid var(--decoration-color);
+  left: 0;
+  bottom: 0;
+}
+
+.decorated-zone::after {
+  position: absolute;
+  content: '';
+  height: 25px;
+  width: 25px;
+  border-top: 1px solid var(--decoration-color);
+  border-right: 1px solid var(--decoration-color);
+  right: 0;
+  top: 0;
+}
+
+.header {
+  display: grid;
+  grid-template-rows: min-content 1fr min-content 1fr;
+  height: 100vh;
+  min-height: 668px;
+}
+
+.header__rec-indicator {
+  grid-row: 1;
+  justify-self: end;
+  color: var(--decoration-color);
+  text-transform: uppercase;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.header__rec-indicator::after {
+  content: '';
+  display: inline-block;
+  box-shadow: 0 0 5px 2px var(--accent-color);
+  margin-left: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--decoration-color);
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header__theme-menu {
+  grid-row: 2;
+  justify-self: end;
+  align-self: center;
+}
+
+.header__theme-menu-button {
+  background-color: transparent;
+  text-transform: lowercase;
+  border: 1px solid transparent;
+  color: var(--decoration-color);
+}
+
+.header__theme-menu-button_active {
+  border: 1px solid var(--decoration-color);
+}
+
+.header__theme-menu-button:hover {
+  border: 1px solid rgb(var(--button-hover-color)/.4);
+}
+
+.header__theme-menu-button:focus {
+  outline: 0;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-bottom: 1px solid var(--decoration-color);
+}
+
+.logo {
+  font-weight: bold;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  text-shadow: 4px 4px 0 var(--accent-color);
+  color: var(--main-title-color);
+  line-height: 82.5%;
+}
+
+.main-title {
+  grid-row: 3;
+  justify-self: start;
+  align-self: center;
+}
+
+.header__title {
+  grid-row: 4;
+  font-size: 18px;
+  color: var(--h2-color);
+  justify-self: end;
+  align-self: center;
+}
+
+.title-decor {
+  background-color: var(--accent-color);
+  display: block;
+}
+
+
+.main__advice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main__gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gallery-gap);
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gallery-gap);
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.advice-card__title {
+  font-weight: bold;
+  color: var(--h3-color);
+  font-size: 18px;
+}
+
+.advice-card__item {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.item__point {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item__title {
+  display: block;
+  font-weight: bold;
+  font-size: 18px;
+  color: var(--h4-color);
+}
+
+.point__title {
+  color: var(--h5-color);
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.item__description {
+  color: var(--main-text-color);
+  font-size: 18px;
+  font-weight: regular;
+}
+
+.footer {
+  height: 100vh;
+  min-height: 668px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-margin: 20px;
+    --main-margin-bottom: 60px;
+    --section-margin-bottom: 80px;
+    --gallery-gap: 20px;
+  }
+  .header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .header__title {
+    grid-column: 1/-1;
+    justify-self: end;
+    max-width: 50%
+  }
+  .header__rec-indicator {
+    grid-column: 2;
+  }
+  .header__theme-menu {
+    grid-column: 2;
+  }
+  .main-title {
+    grid-column: 1/3;
+    margin-left: -20px;
+  }
+
+  .logo {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .link__item {
+    text-shadow: 2px 1px 0 var(--accent-color);
+  }
+
+  .two-column-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+  }
+  .advice-card__item {
+    grid-column: 2;
+  }
+  .list-card {
+    display: grid;
+    grid-template-columns: min-content 1fr;
+    grid-template-rows: auto;
+  }
+  .list-card .advice-card__item {
+    grid-row: span 1;
+    grid-column: 1/3;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr 1.2fr 1.7fr;
+  }
+
+  .sunset__img {
+    grid-row: 1;
+    grid-column: 1/3;
+  }
+  .ice-cream__img {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .tape__img {
+    grid-column: 1;
+    grid-row: 2/4;
+  }
+  .street__img {
+    grid-column: 2/4;
+    grid-row: 3;
+  }
+  .books__img {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header {
+    grid-template-rows: min-content 1fr 1fr;
+    grid-template-columns: 1fr min-content 1fr;
+  }
+  .header__title {
+    grid-row: 3;
+  }
+  .header__rec-indicator {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .header__theme-menu {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  .main-title {
+    grid-row: 2;
+    grid-column: 1/4;
+    text-wrap: nowrap;
+    align-self: flex-end;
+  }
+
+  .list-card {
+    grid-template-rows: min-content 1fr;
+    grid-template-columns: auto;
+  }
+
+  .list-card .advice-card__title {
+    grid-row: 1;
+  }
+
+  .list-card .advice-card__item {
+    grid-row: 2;
+    grid-column: span 1;
+  }
 }
