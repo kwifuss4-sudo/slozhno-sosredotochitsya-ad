@@ -23,22 +23,27 @@
   --button-hover-color: 53 52 48;
 }
 
-.theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
-  --page-bg-image: url("../images/cover-image-light.png");
-  --accent-color: #FF8DCB;
-  --bg-color: #FFC2E6;
-  --main-title-color: #FFC2E6;
-  --title-color: #353430;
-  --h2-color: #353430;
-  --h3-color: #353430;
-  --h4-color: #353430;
-  --h5-color: #353430;
-  --main-text-color: #353430;
-  --decoration-color: #353430;
-  --button-hover-color: 53 52 48;
-}
-
 .theme-light .header__rec-indicator {
   visibility: hidden;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --page-bg-image: url("../images/cover-image-light.png");
+    --accent-color: #FF8DCB;
+    --bg-color: #FFC2E6;
+    --main-title-color: #FFC2E6;
+    --title-color: #353430;
+    --h2-color: #353430;
+    --h3-color: #353430;
+    --h4-color: #353430;
+    --h5-color: #353430;
+    --main-text-color: #353430;
+    --decoration-color: #353430;
+    --button-hover-color: 53 52 48;
+  }
+
+  .header__rec-indicator {
+    visibility: hidden;
+  }
 }

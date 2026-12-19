@@ -2,6 +2,7 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  margin: 0;
   background-image: var(--page-bg-image);
   background-position: center;
   background-repeat: no-repeat;
@@ -33,7 +34,8 @@
   position: relative;
 }
 
-.header, .main {
+.header,
+.main {
   margin-bottom: var(--main-margin-bottom);
 }
 
@@ -116,7 +118,7 @@
 }
 
 .header__theme-menu-button:hover {
-  border: 1px solid rgb(var(--button-hover-color)/.4);
+  border: 1px solid rgb(var(--button-hover-color) / 0.4);
 }
 
 .header__theme-menu-button:focus {
@@ -153,7 +155,6 @@
   background-color: var(--accent-color);
   display: block;
 }
-
 
 .main__advice-card {
   display: flex;
@@ -214,7 +215,7 @@
 .item__description {
   color: var(--main-text-color);
   font-size: 18px;
-  font-weight: regular;
+  font-weight: normal;
 }
 
 .footer {
@@ -232,23 +233,28 @@
     --section-margin-bottom: 80px;
     --gallery-gap: 20px;
   }
+
   .header {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
+
   .header__title {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     justify-self: end;
-    max-width: 50%
+    max-width: 50%;
   }
+
   .header__rec-indicator {
     grid-column: 2;
   }
+
   .header__theme-menu {
     grid-column: 2;
   }
+
   .main-title {
-    grid-column: 1/3;
+    grid-column: 1 / 3;
     margin-left: -20px;
   }
 
@@ -264,17 +270,20 @@
     display: grid;
     grid-template-columns: 1fr 2fr;
   }
+
   .advice-card__item {
     grid-column: 2;
   }
+
   .list-card {
     display: grid;
     grid-template-columns: min-content 1fr;
     grid-template-rows: auto;
   }
+
   .list-card .advice-card__item {
     grid-row: span 1;
-    grid-column: 1/3;
+    grid-column: 1 / 3;
   }
 
   .gallery {
@@ -285,20 +294,24 @@
 
   .sunset__img {
     grid-row: 1;
-    grid-column: 1/3;
+    grid-column: 1 / 3;
   }
+
   .ice-cream__img {
     grid-column: 3;
-    grid-row: 1/3;
+    grid-row: 1 / 3;
   }
+
   .tape__img {
     grid-column: 1;
-    grid-row: 2/4;
+    grid-row: 2 / 4;
   }
+
   .street__img {
-    grid-column: 2/4;
+    grid-column: 2 / 4;
     grid-row: 3;
   }
+
   .books__img {
     grid-column: 2;
     grid-row: 2;
@@ -310,13 +323,16 @@
     grid-template-rows: min-content 1fr 1fr;
     grid-template-columns: 1fr min-content 1fr;
   }
+
   .header__title {
     grid-row: 3;
   }
+
   .header__rec-indicator {
     grid-row: 1;
     grid-column: 3;
   }
+
   .header__theme-menu {
     grid-row: 1;
     grid-column: 2;
@@ -328,22 +344,24 @@
 
   .main-title {
     grid-row: 2;
-    grid-column: 1/4;
+    grid-column: 1 / 4;
     text-wrap: nowrap;
     align-self: flex-end;
   }
 
   .list-card {
     grid-template-rows: min-content 1fr;
-    grid-template-columns: auto;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 20px;
   }
 
   .list-card .advice-card__title {
     grid-row: 1;
+    grid-column: 1 / -1;
   }
 
   .list-card .advice-card__item {
     grid-row: 2;
-    grid-column: span 1;
+    grid-column: auto;
   }
 }
